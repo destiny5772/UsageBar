@@ -38,7 +38,7 @@ public sealed partial class MainPage : Page
         ProviderDetailRequested?.Invoke(this, snapshot);
     }
 
-    private async void OnRefreshClicked(object sender, RoutedEventArgs e)
+    private async void OnLastUpdatedTextClicked(object sender, RoutedEventArgs e)
     {
         await ViewModel.RefreshAsync();
     }
