@@ -14,7 +14,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="60" />
             </Grid.ColumnDefinitions>
-            <ProgressBar x:Name="MeterBar" Grid.Column="0" Height="4" MinHeight="4" CornerRadius="2" Minimum="0" Maximum="100">
+            <ProgressBar x:Name="MeterBar" Grid.Column="0" Height="4" MinHeight="4" CornerRadius="2" Minimum="0" Maximum="100" Foreground="#4FAAF8">
                 <ProgressBar.Resources>
                     <x:Double x:Key="ProgressBarThemeMinHeight">4</x:Double>
                     <x:Double x:Key="ProgressBarTrackHeight">4</x:Double>

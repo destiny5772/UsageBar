@@ -17,6 +17,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly ICacheService _cacheService;
     private PeriodicTimer? _timer;
     private CancellationTokenSource? _timerCts;
+    private PeriodicTimer? _tickTimer;
+    private CancellationTokenSource? _tickCts;
+    private DateTimeOffset? _lastRefreshedAt;
 
     [ObservableProperty]
     private ObservableCollection<ProviderCardState> _providers = [];
@@ -76,7 +79,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
             var snapshots = await Task.WhenAll(tasks);
             LoadSnapshots(snapshots);
             await _cacheService.SaveAsync(snapshots);
-            LastUpdatedText = $"Updated {DateTimeOffset.Now:HH:mm:ss}";
+            _lastRefreshedAt = DateTimeOffset.Now;
+            UpdateElapsedText();
+            RestartTickTimer();
         }
         finally
         {
@@ -146,10 +151,59 @@ public partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    private void UpdateElapsedText()
+    {
+        if (_lastRefreshedAt is null)
+        {
+            LastUpdatedText = "Never updated";
+            return;
+        }
+
+        var minutes = (int)(DateTimeOffset.Now - _lastRefreshedAt.Value).TotalMinutes;
+        LastUpdatedText = minutes switch
+        {
+            0 => "Updated just now",
+            1 => "Updated 1 min ago",
+            _ => $"Updated {minutes} mins ago"
+        };
+    }
+
+    private void RestartTickTimer()
+    {
+        _tickCts?.Cancel();
+        _tickCts?.Dispose();
+        _tickCts = new CancellationTokenSource();
+        _tickTimer?.Dispose();
+        _tickTimer = new PeriodicTimer(TimeSpan.FromMinutes(1));
+        _ = RunTickTimerAsync(_tickCts.Token);
+    }
+
+    private async Task RunTickTimerAsync(CancellationToken cancellationToken)
+    {
+        if (_tickTimer is null)
+        {
+            return;
+        }
+
+        try
+        {
+            while (await _tickTimer.WaitForNextTickAsync(cancellationToken))
+            {
+                UpdateElapsedText();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
     public void Dispose()
     {
         _timerCts?.Cancel();
         _timerCts?.Dispose();
         _timer?.Dispose();
+        _tickCts?.Cancel();
+        _tickCts?.Dispose();
+        _tickTimer?.Dispose();
     }
 }
