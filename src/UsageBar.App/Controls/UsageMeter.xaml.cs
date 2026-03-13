@@ -42,7 +42,16 @@ public sealed partial class UsageMeter : UserControl
 
         LabelText.Text = Window.ShortLabel;
         PercentText.Text = $"{Window.PercentText} used";
-        ResetText.Text = Window.ResetDescription ?? string.Empty;
+
+        if (Window.ResetsAt.HasValue)
+        {
+            ResetText.Text = Window.ResetsAt.Value.ToLocalTime().ToString("MM-dd HH:mm");
+        }
+        else
+        {
+            ResetText.Text = Window.ResetDescription ?? string.Empty;
+        }
+
         MeterBar.Value = Window.UsedPercent;
     }
 }
