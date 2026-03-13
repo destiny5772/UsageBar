@@ -42,7 +42,7 @@ public sealed partial class MainWindow : Window
     private int _fixedY;
     private int _animationStep;
 
-    private const int WindowWidth = 420;
+    private const int WindowWidth = 336;
     private int _windowHeight = 400;
     private const int AnimationSteps = 10;
 
