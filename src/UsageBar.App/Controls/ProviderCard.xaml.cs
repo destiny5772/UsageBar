@@ -53,6 +53,17 @@ public sealed partial class ProviderCard : UserControl
             _ => State.ProviderId
         };
 
+        var iconFile = State.ProviderId switch
+        {
+            "claude-zhipu" => "icon_claude.png",
+            "codex" => "icon_codex_light.png",
+            "gemini" => "icon_gemini.png",
+            _ => null
+        };
+        ProviderIcon.Source = iconFile is not null
+            ? new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri($"ms-appx:///Assets/{iconFile}"))
+            : null;
+
         MetersItemsControl.ItemsSource = State.SummaryWindows;
         var statusText = State.Snapshot.HasError
             ? State.Snapshot.Error
