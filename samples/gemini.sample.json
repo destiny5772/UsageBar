@@ -1,26 +1,36 @@
 {
   "provider": "gemini",
   "identity": "Gemini Code Assist in Google One AI Pro",
-  "source": "gemini-cli quota",
+  "source": "Gemini CLI Code Assist",
   "fetchedAt": "2026-03-13T15:34:13+08:00",
   "windows": [
     {
-      "key": "gemini-2.5-flash",
-      "label": "gemini-2.5-flash",
-      "shortLabel": "Flash",
-      "usedPercent": 0.8,
-      "resetsAt": "2026-03-14T10:34:13+08:00",
-      "resetDescription": "2026-03-14 10:34:13 +08:00",
+      "key": "gemini-3.1-pro-preview",
+      "label": "gemini-3.1-pro-preview",
+      "shortLabel": "3.1 pro",
+      "usedPercent": 0,
+      "resetsAt": "2026-03-14T17:03:57+08:00",
+      "resetDescription": "2026-03-14T17:03:57+08:00",
+      "summaryPriority": 0,
+      "detailOrder": 0
+    },
+    {
+      "key": "gemini-3-pro-preview",
+      "label": "gemini-3-pro-preview",
+      "shortLabel": "3.0 pro",
+      "usedPercent": 0,
+      "resetsAt": "2026-03-14T17:03:57+08:00",
+      "resetDescription": "2026-03-14T17:03:57+08:00",
       "summaryPriority": 1,
       "detailOrder": 1
     },
     {
-      "key": "gemini-2.5-flash-lite",
-      "label": "gemini-2.5-flash-lite",
-      "shortLabel": "Lite",
-      "usedPercent": 0.2,
-      "resetsAt": "2026-03-14T10:34:11+08:00",
-      "resetDescription": "2026-03-14 10:34:11 +08:00",
+      "key": "gemini-3-flash-preview",
+      "label": "gemini-3-flash-preview",
+      "shortLabel": "3.0 flash",
+      "usedPercent": 0.8,
+      "resetsAt": "2026-03-14T10:34:13+08:00",
+      "resetDescription": "2026-03-14T10:34:13+08:00",
       "summaryPriority": 2,
       "detailOrder": 2
     },
@@ -29,10 +39,30 @@
       "label": "gemini-2.5-pro",
       "shortLabel": "Pro",
       "usedPercent": 0,
-      "resetsAt": "2026-03-14T13:48:54+08:00",
-      "resetDescription": "2026-03-14 13:48:54 +08:00",
-      "summaryPriority": 0,
-      "detailOrder": 0
+      "resetsAt": "2026-03-14T17:03:57+08:00",
+      "resetDescription": "2026-03-14T17:03:57+08:00",
+      "summaryPriority": 10,
+      "detailOrder": 3
+    },
+    {
+      "key": "gemini-2.5-flash-lite",
+      "label": "gemini-2.5-flash-lite",
+      "shortLabel": "Flash Lite",
+      "usedPercent": 0.2,
+      "resetsAt": "2026-03-14T10:34:11+08:00",
+      "resetDescription": "2026-03-14T10:34:11+08:00",
+      "summaryPriority": 11,
+      "detailOrder": 4
+    },
+    {
+      "key": "gemini-2.5-flash",
+      "label": "gemini-2.5-flash",
+      "shortLabel": "Flash",
+      "usedPercent": 0.8,
+      "resetsAt": "2026-03-14T10:34:13+08:00",
+      "resetDescription": "2026-03-14T10:34:13+08:00",
+      "summaryPriority": 12,
+      "detailOrder": 5
     }
   ],
   "error": null,

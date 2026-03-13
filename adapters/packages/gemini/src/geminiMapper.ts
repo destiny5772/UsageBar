@@ -6,25 +6,53 @@ interface GeminiBucket {
   resetTime?: string;
 }
 
+function getCanonicalModelId(modelId: string): string {
+  return modelId.toLowerCase();
+}
+
 function getPriority(modelId: string): number {
-  const lower = modelId.toLowerCase();
-  if (lower.includes("pro")) {
+  const lower = getCanonicalModelId(modelId);
+  if (lower === "gemini-3.1-pro-preview") {
     return 0;
   }
 
-  if (lower.includes("flash-lite")) {
+  if (lower === "gemini-3-pro-preview") {
+    return 1;
+  }
+
+  if (lower === "gemini-3-flash-preview") {
     return 2;
   }
 
+  if (lower.includes("pro")) {
+    return 10;
+  }
+
+  if (lower.includes("flash-lite")) {
+    return 11;
+  }
+
   if (lower.includes("flash")) {
-    return 1;
+    return 12;
   }
 
   return 99;
 }
 
 function getShortLabel(modelId: string): string {
-  const lower = modelId.toLowerCase();
+  const lower = getCanonicalModelId(modelId);
+  if (lower === "gemini-3.1-pro-preview") {
+    return "3.1 pro";
+  }
+
+  if (lower === "gemini-3-pro-preview") {
+    return "3.0 pro";
+  }
+
+  if (lower === "gemini-3-flash-preview") {
+    return "3.0 flash";
+  }
+
   if (lower.includes("flash-lite")) {
     return "Flash Lite";
   }
