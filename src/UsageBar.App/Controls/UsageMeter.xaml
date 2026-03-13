@@ -12,9 +12,14 @@
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="60" />
             </Grid.ColumnDefinitions>
-            <ProgressBar x:Name="MeterBar" Grid.Column="0" Height="8" Minimum="0" Maximum="100" />
+            <ProgressBar x:Name="MeterBar" Grid.Column="0" Height="4" MinHeight="4" CornerRadius="2" Minimum="0" Maximum="100">
+                <ProgressBar.Resources>
+                    <x:Double x:Key="ProgressBarThemeMinHeight">4</x:Double>
+                    <x:Double x:Key="ProgressBarTrackHeight">4</x:Double>
+                </ProgressBar.Resources>
+            </ProgressBar>
             <TextBlock x:Name="LabelText" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" />
         </Grid>
 
