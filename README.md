@@ -14,27 +14,9 @@ The app provides a lightweight tray panel that highlights the most important usa
 
 ## Screenshots
 
-Store screenshots under:
-
-```text
-docs/images/
-```
-
-Current screenshot:
-
 ### Main Panel
 
 ![UsageBar main panel](docs/images/main-panel.png)
-
-Recommended additional filenames:
-
-- `docs/images/provider-detail.png`
-- `docs/images/diagnostics.png`
-
-Suggested additional captures:
-
-- Provider detail view showing detailed quota windows
-- Diagnostics window with one unavailable provider
 
 ## Features
 

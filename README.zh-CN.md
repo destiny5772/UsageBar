@@ -14,27 +14,9 @@ UsageBar 是一个面向 Windows 11 的系统托盘应用，用来统一查看�
 
 ## 截图
 
-建议将截图统一放在：
-
-```text
-docs/images/
-```
-
-当前已接入的截图：
-
 ### 主面板
 
 ![UsageBar 主面板](docs/images/main-panel.png)
-
-建议补充的文件名：
-
-- `docs/images/provider-detail.png`
-- `docs/images/diagnostics.png`
-
-建议补充的展示内容：
-
-- 单个 provider 的详情页
-- 某个 provider 不可用时的 Diagnostics 窗口
 
 ## 功能特性
 
