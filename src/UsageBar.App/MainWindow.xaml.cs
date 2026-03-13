@@ -30,7 +30,7 @@ public sealed partial class MainWindow : Window
     private int _animationStep;
 
     private const int WindowWidth = 420;
-    private const int WindowHeight = 560;
+    private int _windowHeight = 400;
     private const int AnimationSteps = 10;
 
     public MainWindow()
@@ -47,6 +47,45 @@ public sealed partial class MainWindow : Window
         ContentFrame.Loaded += OnContentLoaded;
         Activated += OnWindowActivated;
         Closed += OnWindowClosed;
+    }
+
+    private void UpdateAppWindowSize()
+    {
+        if (ContentFrame.Content is not FrameworkElement content)
+        {
+            return;
+        }
+
+        content.Measure(new Windows.Foundation.Size(WindowWidth, double.PositiveInfinity));
+        var desiredHeight = (int)Math.Ceiling(content.DesiredSize.Height) + 8;
+
+        var displayArea = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
+        if (displayArea != null)
+        {
+            var maxHeight = displayArea.WorkArea.Height - 48;
+            if (desiredHeight > maxHeight)
+            {
+                desiredHeight = maxHeight;
+            }
+        }
+
+        if (desiredHeight < 200)
+        {
+            desiredHeight = 200;
+        }
+
+        if (desiredHeight != _windowHeight)
+        {
+            _windowHeight = desiredHeight;
+            AppWindow.Resize(new SizeInt32(WindowWidth, _windowHeight));
+
+            if (_isWindowVisible && !_isAnimating)
+            {
+                var workArea = displayArea?.WorkArea ?? new Windows.Graphics.RectInt32();
+                _fixedY = workArea.Y + workArea.Height - _windowHeight - 8;
+                AppWindow.Move(new PointInt32(_targetX, _fixedY));
+            }
+        }
     }
 
     private void OnContentLoaded(object sender, RoutedEventArgs e)
@@ -88,6 +127,7 @@ public sealed partial class MainWindow : Window
         {
             mainPage.ProviderDetailRequested += OnProviderDetailRequested;
             mainPage.SettingsRequested += (_, _) => OnSettingsRequested();
+            mainPage.CardsRendered += (_, _) => UpdateAppWindowSize();
         }
         else if (e.Content is ProviderDetailPage detailPage)
         {
@@ -99,6 +139,8 @@ public sealed partial class MainWindow : Window
                 }
             };
         }
+
+        DispatcherQueue.TryEnqueue(UpdateAppWindowSize);
     }
 
     private void OnProviderDetailRequested(object? sender, UsageSnapshot snapshot)
@@ -137,6 +179,8 @@ public sealed partial class MainWindow : Window
             return;
         }
 
+        UpdateAppWindowSize();
+
         var displayArea = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
         if (displayArea is null)
         {
@@ -146,7 +190,7 @@ public sealed partial class MainWindow : Window
         var workArea = displayArea.WorkArea;
         _startX = workArea.X + workArea.Width;
         _targetX = workArea.X + workArea.Width - WindowWidth - 8;
-        _fixedY = workArea.Y + workArea.Height - WindowHeight - 8;
+        _fixedY = workArea.Y + workArea.Height - _windowHeight - 8;
 
         AppWindow.Move(new PointInt32(_startX, _fixedY));
         WindowExtensions.Show(this);
@@ -220,7 +264,7 @@ public sealed partial class MainWindow : Window
         }
 
         AppWindow.IsShownInSwitchers = false;
-        AppWindow.Resize(new SizeInt32(WindowWidth, WindowHeight));
+        AppWindow.Resize(new SizeInt32(WindowWidth, _windowHeight));
     }
 
     private void SetupAcrylicBackdrop()

@@ -12,6 +12,7 @@ public sealed partial class MainPage : Page
 {
     public event EventHandler? SettingsRequested;
     public event EventHandler<UsageSnapshot>? ProviderDetailRequested;
+    public event EventHandler? CardsRendered;
 
     public MainViewModel ViewModel { get; }
 
@@ -64,5 +65,7 @@ public sealed partial class MainPage : Page
         EmptyStateText.Visibility = ProvidersStackPanel.Children.Count == 0
             ? Visibility.Visible
             : Visibility.Collapsed;
+
+        CardsRendered?.Invoke(this, EventArgs.Empty);
     }
 }
