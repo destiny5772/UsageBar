@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+</PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UsageBar.Core\UsageBar.Core.csproj" />
+    <ProjectReference Include="..\UsageBar.Infrastructure\UsageBar.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

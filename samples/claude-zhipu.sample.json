@@ -1,0 +1,35 @@
+{
+  "provider": "claude-zhipu",
+  "identity": "lite",
+  "source": "GLM/Zhipu quota API",
+  "fetchedAt": "2026-03-13T10:14:59+08:00",
+  "windows": [
+    {
+      "key": "tokens-limit",
+      "label": "Token usage (5h)",
+      "shortLabel": "5h token",
+      "usedPercent": 1,
+      "resetsAt": "2026-03-13T14:14:59+08:00",
+      "resetDescription": "2026-03-13 14:14:59 +08:00",
+      "summaryPriority": 0,
+      "detailOrder": 0
+    },
+    {
+      "key": "time-limit",
+      "label": "MCP usage (1month)",
+      "shortLabel": "1m MCP",
+      "usedPercent": 0,
+      "resetsAt": "2026-03-30T10:13:30+08:00",
+      "resetDescription": "2026-03-30 10:13:30 +08:00",
+      "summaryPriority": 1,
+      "detailOrder": 1
+    }
+  ],
+  "error": null,
+  "diagnostics": {
+    "isAvailable": true,
+    "severity": "Info",
+    "message": "Claude(GLM/Zhipu) quota loaded",
+    "actions": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "usagebar-adapters",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @usagebar/common && npm run build --workspace @usagebar/gemini && npm run build --workspace @usagebar/claude-zhipu",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.2"
+  }
+}

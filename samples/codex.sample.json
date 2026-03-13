@@ -1,0 +1,35 @@
+{
+  "providerId": "codex",
+  "identity": "plus",
+  "source": "local sessions",
+  "fetchedAt": "2026-03-13T18:42:16+08:00",
+  "windows": [
+    {
+      "key": "primary",
+      "label": "Primary 5h",
+      "shortLabel": "5h",
+      "usedPercent": 0,
+      "resetsAt": "2026-03-13T18:42:16+08:00",
+      "resetDescription": "2026-03-13 18:42:16 +08:00",
+      "summaryPriority": 0,
+      "detailOrder": 0
+    },
+    {
+      "key": "secondary",
+      "label": "Secondary 7d",
+      "shortLabel": "7d",
+      "usedPercent": 40,
+      "resetsAt": "2026-03-19T00:47:01+08:00",
+      "resetDescription": "2026-03-19 00:47:01 +08:00",
+      "summaryPriority": 1,
+      "detailOrder": 1
+    }
+  ],
+  "error": null,
+  "diagnostics": {
+    "isAvailable": true,
+    "severity": "Info",
+    "message": "Codex session data loaded",
+    "actions": []
+  }
+}

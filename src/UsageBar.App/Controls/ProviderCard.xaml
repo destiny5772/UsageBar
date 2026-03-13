@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="UsageBar.App.Controls.ProviderCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:UsageBar.App.Controls"
+    xmlns:models="using:UsageBar.Core.Models">
+    <Border
+        x:Name="CardBorder"
+        Padding="12"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8"
+        PointerPressed="OnPointerPressed">
+        <StackPanel Spacing="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="ProviderNameText" FontSize="16" FontWeight="SemiBold" />
+                <Ellipse x:Name="StatusDot" Grid.Column="1" Width="10" Height="10" Fill="LimeGreen" VerticalAlignment="Center" />
+            </Grid>
+
+            <ItemsControl x:Name="MetersItemsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:UsageWindow">
+                        <controls:UsageMeter Window="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock
+                x:Name="ErrorText"
+                Visibility="Collapsed"
+                Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

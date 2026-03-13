@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>UsageBar.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <PublishTrimmed>false</PublishTrimmed>
+    <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+    <ProjectReference Include="..\UsageBar.Core\UsageBar.Core.csproj" />
+    <ProjectReference Include="..\UsageBar.Infrastructure\UsageBar.Infrastructure.csproj" />
+    <ProjectReference Include="..\UsageBar.Providers.Codex\UsageBar.Providers.Codex.csproj" />
+    <ProjectReference Include="..\UsageBar.Providers.Adapters\UsageBar.Providers.Adapters.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>$(PkgMicrosoft_Windows_CsWinRT)\lib\net8.0\WinRT.Runtime.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="AdaptersRuntime\package.json" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\package.json" />
+    <Content Include="AdaptersRuntime\gemini\index.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\gemini\index.js" />
+    <Content Include="AdaptersRuntime\claude-zhipu\index.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\claude-zhipu\index.js" />
+    <Content Include="$(MSBuildProjectDirectory)\..\..\adapters\packages\common\dist\**\*.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\packages\common\dist\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(MSBuildProjectDirectory)\..\..\adapters\packages\gemini\dist\**\*.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\packages\gemini\dist\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(MSBuildProjectDirectory)\..\..\adapters\packages\claude-zhipu\dist\**\*.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\packages\claude-zhipu\dist\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(MSBuildProjectDirectory)\..\..\samples\*.json" CopyToOutputDirectory="PreserveNewest" TargetPath="Samples\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="H.NotifyIcon.WinUI" Version="2.3.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.3" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7463" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250108002" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+</Project>
