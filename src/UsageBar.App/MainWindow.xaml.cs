@@ -53,6 +53,7 @@ public sealed partial class MainWindow : Window
 
         SetupAcrylicBackdrop();
         ConfigureWindow();
+        AppIconManager.ApplyToWindow(this);
 
         ContentFrame.KeyDown += OnKeyDown;
         ContentFrame.Navigated += OnFrameNavigated;
@@ -139,7 +140,7 @@ public sealed partial class MainWindow : Window
         menu.Items.Add(quit);
 
         _trayIcon.ContextFlyout = menu;
-        _trayIcon.UpdateIcon(SystemIcons.Application);
+        _trayIcon.UpdateIcon(AppIconManager.GetIcon() ?? SystemIcons.Application);
         _trayIcon.ForceCreate();
 
         HideWindow();
@@ -342,6 +343,7 @@ public sealed partial class MainWindow : Window
     {
         _animationTimer?.Stop();
         _trayIcon?.Dispose();
+        AppIconManager.Dispose();
         _acrylicController?.Dispose();
     }
 

@@ -16,6 +16,7 @@ public sealed partial class SetupWindow : Window
     {
         InitializeComponent();
         SetupMicaBackdrop();
+        AppIconManager.ApplyToWindow(this);
         App.ApplyTheme();
         AppWindow.Resize(new SizeInt32(520, 560));
 

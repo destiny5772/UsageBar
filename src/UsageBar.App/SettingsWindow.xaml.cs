@@ -16,6 +16,7 @@ public sealed partial class SettingsWindow : Window
     {
         InitializeComponent();
         SetupMicaBackdrop();
+        AppIconManager.ApplyToWindow(this);
         App.Windows.Add(this);
         Closed += (_, _) =>
         {

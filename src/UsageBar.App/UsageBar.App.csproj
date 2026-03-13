@@ -40,6 +40,7 @@
     <Content Include="AdaptersRuntime\package.json" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\package.json" />
     <Content Include="AdaptersRuntime\gemini\index.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\gemini\index.js" />
     <Content Include="AdaptersRuntime\claude-zhipu\index.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\claude-zhipu\index.js" />
+    <Content Include="Assets\AppIcon.png" CopyToOutputDirectory="PreserveNewest" TargetPath="Assets\AppIcon.png" />
     <Content Include="$(MSBuildProjectDirectory)\..\..\adapters\packages\common\dist\**\*.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\packages\common\dist\%(RecursiveDir)%(Filename)%(Extension)" />
     <Content Include="$(MSBuildProjectDirectory)\..\..\adapters\packages\gemini\dist\**\*.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\packages\gemini\dist\%(RecursiveDir)%(Filename)%(Extension)" />
     <Content Include="$(MSBuildProjectDirectory)\..\..\adapters\packages\claude-zhipu\dist\**\*.js" CopyToOutputDirectory="PreserveNewest" TargetPath="Adapters\packages\claude-zhipu\dist\%(RecursiveDir)%(Filename)%(Extension)" />
