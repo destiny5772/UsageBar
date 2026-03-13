@@ -10,7 +10,7 @@ try {
     Pop-Location
   }
 
-  dotnet build UsageBar.sln
+  dotnet build UsageBar.sln -p:Platform=x64
 }
 finally {
   Pop-Location

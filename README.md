@@ -31,3 +31,9 @@ The app uses a WinUI 3 shell inspired by `CodexBarWin`, with a non-blocking diag
 ./scripts/build.ps1
 ./scripts/run.ps1
 ```
+
+Or run the app directly with the x64 platform selected:
+
+```powershell
+dotnet run --project .\src\UsageBar.App\UsageBar.App.csproj -p:Platform=x64
+```
