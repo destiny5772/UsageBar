@@ -54,8 +54,12 @@ public sealed partial class ProviderCard : UserControl
         };
 
         MetersItemsControl.ItemsSource = State.SummaryWindows;
-        ErrorText.Text = State.Snapshot.Error ?? string.Empty;
-        ErrorText.Visibility = State.Snapshot.HasError && State.SummaryWindows.Count == 0
+        var statusText = State.Snapshot.HasError
+            ? State.Snapshot.Error
+            : State.Snapshot.Diagnostics.Message;
+
+        ErrorText.Text = statusText ?? string.Empty;
+        ErrorText.Visibility = State.SummaryWindows.Count == 0 && !string.IsNullOrWhiteSpace(statusText)
             ? Visibility.Visible
             : Visibility.Collapsed;
 

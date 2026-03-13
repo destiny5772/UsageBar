@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System.ComponentModel;
 using UsageBar.App.Controls;
 using UsageBar.App.ViewModels;
 using UsageBar.Core.Models;
@@ -19,14 +20,15 @@ public sealed partial class MainPage : Page
         InitializeComponent();
         ViewModel = App.Services.GetRequiredService<MainViewModel>();
         DataContext = ViewModel;
+        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+        RenderProviderCards();
     }
 
-    private void OnCardLoaded(object sender, RoutedEventArgs e)
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (sender is ProviderCard card)
+        if (e.PropertyName == nameof(MainViewModel.Providers))
         {
-            card.CardClicked -= OnCardClicked;
-            card.CardClicked += OnCardClicked;
+            DispatcherQueue.TryEnqueue(RenderProviderCards);
         }
     }
 
@@ -43,5 +45,24 @@ public sealed partial class MainPage : Page
     private void OnSettingsClicked(object sender, RoutedEventArgs e)
     {
         SettingsRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void RenderProviderCards()
+    {
+        ProvidersStackPanel.Children.Clear();
+
+        foreach (var state in ViewModel.Providers)
+        {
+            var card = new ProviderCard
+            {
+                State = state
+            };
+            card.CardClicked += OnCardClicked;
+            ProvidersStackPanel.Children.Add(card);
+        }
+
+        EmptyStateText.Visibility = ProvidersStackPanel.Children.Count == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 }

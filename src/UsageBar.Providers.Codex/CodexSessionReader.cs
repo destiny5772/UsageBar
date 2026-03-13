@@ -42,7 +42,11 @@ public sealed class CodexSessionReader
     {
         CodexRateLimitRecord? latest = null;
 
-        foreach (var line in File.ReadLines(path))
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var reader = new StreamReader(stream);
+
+        string? line;
+        while ((line = reader.ReadLine()) is not null)
         {
             if (string.IsNullOrWhiteSpace(line) || !line.Contains("\"rate_limits\"", StringComparison.Ordinal))
             {
@@ -53,7 +57,8 @@ public sealed class CodexSessionReader
             {
                 using var document = JsonDocument.Parse(line);
                 if (!document.RootElement.TryGetProperty("payload", out var payload) ||
-                    !payload.TryGetProperty("rate_limits", out var rateLimits))
+                    !payload.TryGetProperty("rate_limits", out var rateLimits) ||
+                    rateLimits.ValueKind != JsonValueKind.Object)
                 {
                     continue;
                 }
@@ -77,7 +82,7 @@ public sealed class CodexSessionReader
 
     private static CodexRateLimitWindow? ParseWindow(JsonElement rateLimits, string propertyName)
     {
-        if (!rateLimits.TryGetProperty(propertyName, out var window))
+        if (!rateLimits.TryGetProperty(propertyName, out var window) || window.ValueKind != JsonValueKind.Object)
         {
             return null;
         }
@@ -91,8 +96,12 @@ public sealed class CodexSessionReader
         }
 
         return new CodexRateLimitWindow(
-            window.TryGetProperty("used_percent", out var usedPercent) ? usedPercent.GetDouble() : 0d,
-            window.TryGetProperty("window_minutes", out var windowMinutes) ? windowMinutes.GetInt32() : 0,
+            window.TryGetProperty("used_percent", out var usedPercent) && usedPercent.ValueKind == JsonValueKind.Number
+                ? usedPercent.GetDouble()
+                : 0d,
+            window.TryGetProperty("window_minutes", out var windowMinutes) && windowMinutes.ValueKind == JsonValueKind.Number
+                ? windowMinutes.GetInt32()
+                : 0,
             resetAt);
     }
 }

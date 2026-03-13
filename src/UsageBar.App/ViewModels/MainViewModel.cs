@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UsageBar.Core.Abstractions;
+using UsageBar.Core.Diagnostics;
 using UsageBar.Core.Formatting;
 using UsageBar.Core.Models;
 using UsageBar.Infrastructure.Cache;
@@ -69,7 +70,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
             var tasks = enabled
                 .Where(setting => _providersById.ContainsKey(setting.Id))
-                .Select(async setting => await _providersById[setting.Id].FetchAsync(CancellationToken.None))
+                .Select(setting => FetchSnapshotSafeAsync(setting.Id, _providersById[setting.Id], CancellationToken.None))
                 .ToArray();
 
             var snapshots = await Task.WhenAll(tasks);
@@ -88,16 +89,43 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private void LoadSnapshots(IEnumerable<UsageSnapshot> snapshots)
     {
+        var snapshotMap = snapshots.ToDictionary(snapshot => snapshot.ProviderId, StringComparer.OrdinalIgnoreCase);
+
         var orderedProviders = _settingsService.Settings.Providers
+            .Where(setting => setting.IsEnabled)
             .OrderBy(setting => setting.Order)
-            .Select(setting => snapshots.FirstOrDefault(snapshot => snapshot.ProviderId.Equals(setting.Id, StringComparison.OrdinalIgnoreCase)))
-            .Where(snapshot => snapshot is not null)
-            .Cast<UsageSnapshot>()
+            .Select(setting => snapshotMap.TryGetValue(setting.Id, out var snapshot)
+                ? snapshot
+                : CreatePlaceholderSnapshot(setting.Id))
             .Select(snapshot => new ProviderCardState(snapshot, snapshot.GetSummaryWindows()))
             .ToArray();
 
         Providers = new ObservableCollection<ProviderCardState>(orderedProviders);
     }
+
+    private static async Task<UsageSnapshot> FetchSnapshotSafeAsync(
+        string providerId,
+        IUsageProvider provider,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await provider.FetchAsync(cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            return UsageSnapshot.Empty(
+                providerId,
+                ProviderDiagnostics.Error($"{providerId} refresh failed"),
+                ex.Message);
+        }
+    }
+
+    private static UsageSnapshot CreatePlaceholderSnapshot(string providerId) =>
+        UsageSnapshot.Empty(
+            providerId,
+            ProviderDiagnostics.Warning("Waiting for first refresh"),
+            "Waiting for first refresh");
 
     private async Task RunTimerAsync(CancellationToken cancellationToken)
     {

@@ -45,6 +45,7 @@ public sealed partial class MainWindow : Window
         ContentFrame.Navigated += OnFrameNavigated;
         ContentFrame.Navigate(typeof(MainPage));
         ContentFrame.Loaded += OnContentLoaded;
+        Activated += OnWindowActivated;
         Closed += OnWindowClosed;
     }
 
@@ -239,6 +240,19 @@ public sealed partial class MainWindow : Window
         _acrylicController.SetSystemBackdropConfiguration(_backdropConfiguration);
         _acrylicController.AddSystemBackdropTarget(
             WinRT.CastExtensions.As<Microsoft.UI.Composition.ICompositionSupportsSystemBackdrop>(this));
+    }
+
+    private void OnWindowActivated(object sender, WindowActivatedEventArgs args)
+    {
+        if (_backdropConfiguration is not null)
+        {
+            _backdropConfiguration.IsInputActive = args.WindowActivationState != WindowActivationState.Deactivated;
+        }
+
+        if (args.WindowActivationState == WindowActivationState.Deactivated && _isWindowVisible && !_isAnimating)
+        {
+            HideWindow();
+        }
     }
 
     private void OnWindowClosed(object sender, WindowEventArgs args)

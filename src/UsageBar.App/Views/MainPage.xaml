@@ -11,20 +11,20 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <ScrollViewer Grid.Row="0" Padding="14">
-            <ItemsControl x:Name="ProvidersItemsControl" ItemsSource="{Binding Providers}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Spacing="8" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="models:ProviderCardState">
-                        <controls:ProviderCard State="{Binding}" Loaded="OnCardLoaded" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+        <Grid Grid.Row="0">
+            <ScrollViewer Padding="14">
+                <StackPanel x:Name="ProvidersStackPanel" Spacing="8" />
+            </ScrollViewer>
+
+            <TextBlock
+                x:Name="EmptyStateText"
+                Margin="14"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Loading providers..."
+                Visibility="Collapsed" />
+        </Grid>
 
         <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
             <Grid Padding="14,10">
