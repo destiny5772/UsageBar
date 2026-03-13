@@ -27,19 +27,19 @@
         </Grid>
 
         <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
-            <Grid Padding="8,10">
+            <Grid Padding="8,4">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Text="{Binding LastUpdatedText}" VerticalAlignment="Center" />
-                <Button Grid.Column="1" Margin="0,0,8,0" Click="OnRefreshClicked">
-                    <FontIcon Glyph="&#xE72C;" />
+                <TextBlock Text="{Binding LastUpdatedText}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="12" />
+                <Button Grid.Column="1" Margin="0,0,2,0" Click="OnRefreshClicked" Background="Transparent" BorderThickness="0" Padding="8,6" MinHeight="28">
+                    <FontIcon Glyph="&#xE72C;" FontSize="14" />
                 </Button>
-                <Button Grid.Column="2" Click="OnSettingsClicked">
-                    <FontIcon Glyph="&#xE713;" />
+                <Button Grid.Column="2" Click="OnSettingsClicked" Background="Transparent" BorderThickness="0" Padding="8,6" MinHeight="28">
+                    <FontIcon Glyph="&#xE713;" FontSize="14" />
                 </Button>
             </Grid>
         </Border>
