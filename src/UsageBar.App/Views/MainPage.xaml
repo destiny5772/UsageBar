@@ -27,7 +27,7 @@
         </Grid>
 
         <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
-            <Grid Padding="8,4">
+            <Grid Padding="0,4,8,4">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -38,6 +38,7 @@
                     Background="Transparent"
                     BorderThickness="0"
                     Padding="0"
+                    Margin="8,0,0,0"
                     MinHeight="0"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Center"
