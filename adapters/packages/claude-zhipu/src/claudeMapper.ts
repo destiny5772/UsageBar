@@ -5,6 +5,8 @@ interface LimitRecord {
   percentage?: number;
   currentValue?: number;
   usage?: number;
+  unit?: number;
+  number?: number;
   nextResetTime?: number;
 }
 
@@ -16,30 +18,44 @@ function toIsoTime(value?: number): string | undefined {
   return new Date(value).toISOString();
 }
 
+function getRollingWindowDescription(limit: LimitRecord): string | undefined {
+  if (limit.type !== "TOKENS_LIMIT" || !limit.number) {
+    return undefined;
+  }
+
+  if (limit.unit === 3) {
+    return `Rolling ${limit.number}h window`;
+  }
+
+  return undefined;
+}
+
 export function mapClaudeUsage(identity: string | undefined, limits: LimitRecord[]): AdapterResponse {
   const windows = limits
     .map((limit) => {
       if (limit.type === "TOKENS_LIMIT") {
+        const resetTime = toIsoTime(limit.nextResetTime);
         return {
           key: "token-5h",
-          label: "Token 5h",
-          shortLabel: "5h token",
+          label: "5h roll",
+          shortLabel: "5h roll",
           usedPercent: limit.percentage ?? 0,
-          resetsAt: toIsoTime(limit.nextResetTime),
-          resetDescription: toIsoTime(limit.nextResetTime),
+          resetsAt: resetTime,
+          resetDescription: resetTime ?? getRollingWindowDescription(limit),
           summaryPriority: 0,
           detailOrder: 0,
         };
       }
 
       if (limit.type === "TIME_LIMIT") {
+        const resetTime = toIsoTime(limit.nextResetTime);
         return {
           key: "mcp-1month",
           label: "MCP 1month",
-          shortLabel: "1month MCP",
+          shortLabel: "1mo. MCP",
           usedPercent: limit.percentage ?? 0,
-          resetsAt: toIsoTime(limit.nextResetTime),
-          resetDescription: toIsoTime(limit.nextResetTime),
+          resetsAt: resetTime,
+          resetDescription: resetTime,
           summaryPriority: 1,
           detailOrder: 1,
         };

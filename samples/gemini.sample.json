@@ -6,7 +6,7 @@
   "windows": [
     {
       "key": "gemini-3.1-pro-preview",
-      "label": "gemini-3.1-pro-preview",
+      "label": "3.1 pro",
       "shortLabel": "3.1 pro",
       "usedPercent": 0,
       "resetsAt": "2026-03-14T17:03:57+08:00",
@@ -16,7 +16,7 @@
     },
     {
       "key": "gemini-3-pro-preview",
-      "label": "gemini-3-pro-preview",
+      "label": "3.0 pro",
       "shortLabel": "3.0 pro",
       "usedPercent": 0,
       "resetsAt": "2026-03-14T17:03:57+08:00",
@@ -26,7 +26,7 @@
     },
     {
       "key": "gemini-3-flash-preview",
-      "label": "gemini-3-flash-preview",
+      "label": "3.0 flash",
       "shortLabel": "3.0 flash",
       "usedPercent": 0.8,
       "resetsAt": "2026-03-14T10:34:13+08:00",
@@ -36,7 +36,7 @@
     },
     {
       "key": "gemini-2.5-pro",
-      "label": "gemini-2.5-pro",
+      "label": "2.5 Pro",
       "shortLabel": "Pro",
       "usedPercent": 0,
       "resetsAt": "2026-03-14T17:03:57+08:00",
@@ -46,7 +46,7 @@
     },
     {
       "key": "gemini-2.5-flash-lite",
-      "label": "gemini-2.5-flash-lite",
+      "label": "2.5 flash L",
       "shortLabel": "Flash Lite",
       "usedPercent": 0.2,
       "resetsAt": "2026-03-14T10:34:11+08:00",
@@ -56,7 +56,7 @@
     },
     {
       "key": "gemini-2.5-flash",
-      "label": "gemini-2.5-flash",
+      "label": "2.5 flash",
       "shortLabel": "Flash",
       "usedPercent": 0.8,
       "resetsAt": "2026-03-14T10:34:13+08:00",

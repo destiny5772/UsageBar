@@ -12,6 +12,8 @@ interface LimitRecord {
   percentage?: number;
   currentValue?: number;
   usage?: number;
+  unit?: number;
+  number?: number;
   nextResetTime?: number;
 }
 

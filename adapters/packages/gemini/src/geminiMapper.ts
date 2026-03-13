@@ -68,6 +68,11 @@ function getShortLabel(modelId: string): string {
   return modelId;
 }
 
+function getDisplayLabel(modelId: string): string {
+  const shortLabel = getShortLabel(modelId);
+  return shortLabel === modelId ? modelId : shortLabel;
+}
+
 export function mapGeminiQuota(identity: string | undefined, buckets: GeminiBucket[]): AdapterResponse {
   const windows: AdapterWindow[] = buckets
     .filter((bucket) => bucket.modelId)
@@ -76,7 +81,7 @@ export function mapGeminiQuota(identity: string | undefined, buckets: GeminiBuck
       const remainingFraction = bucket.remainingFraction ?? 0;
       return {
         key: modelId,
-        label: modelId,
+        label: getDisplayLabel(modelId),
         shortLabel: getShortLabel(modelId),
         usedPercent: Number(((1 - remainingFraction) * 100).toFixed(1)),
         resetsAt: bucket.resetTime,
