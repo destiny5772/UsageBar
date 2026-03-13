@@ -1,6 +1,8 @@
 using System.Drawing;
+using System.Runtime.InteropServices;
 using CommunityToolkit.Mvvm.Input;
 using H.NotifyIcon;
+using H.NotifyIcon.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Windowing;
@@ -17,6 +19,17 @@ namespace UsageBar.App;
 
 public sealed partial class MainWindow : Window
 {
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint
+    {
+        public int X;
+        public int Y;
+    }
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetCursorPos(out NativePoint point);
+
     private readonly MainViewModel _viewModel;
     private TaskbarIcon? _trayIcon;
     private DesktopAcrylicController? _acrylicController;
@@ -97,21 +110,32 @@ public sealed partial class MainWindow : Window
             ToolTipText = "UsageBar",
             NoLeftClickDelay = true,
             LeftClickCommand = new RelayCommand(ToggleWindow),
-            ContextMenuMode = ContextMenuMode.SecondWindow
+            RightClickCommand = new RelayCommand(ShowTrayContextMenuAtCursor),
+            MenuActivation = PopupActivationMode.None,
+            ContextMenuMode = ContextMenuMode.PopupMenu
         };
 
         var menu = new MenuFlyout();
-        var settings = new MenuFlyoutItem { Text = "Settings" };
-        settings.Click += (_, _) => OnSettingsRequested();
+        var settings = new MenuFlyoutItem
+        {
+            Text = "Settings",
+            Command = new RelayCommand(OnSettingsRequested)
+        };
         menu.Items.Add(settings);
 
-        var diagnostics = new MenuFlyoutItem { Text = "Diagnostics" };
-        diagnostics.Click += (_, _) => App.Current.ShowSetupWindow();
+        var diagnostics = new MenuFlyoutItem
+        {
+            Text = "Diagnostics",
+            Command = new RelayCommand(App.Current.ShowSetupWindow)
+        };
         menu.Items.Add(diagnostics);
         menu.Items.Add(new MenuFlyoutSeparator());
 
-        var quit = new MenuFlyoutItem { Text = "Quit" };
-        quit.Click += (_, _) => Application.Current.Exit();
+        var quit = new MenuFlyoutItem
+        {
+            Text = "Quit",
+            Command = new RelayCommand(() => Application.Current.Exit())
+        };
         menu.Items.Add(quit);
 
         _trayIcon.ContextFlyout = menu;
@@ -119,6 +143,21 @@ public sealed partial class MainWindow : Window
         _trayIcon.ForceCreate();
 
         HideWindow();
+    }
+
+    private void ShowTrayContextMenuAtCursor()
+    {
+        if (_trayIcon is null)
+        {
+            return;
+        }
+
+        if (!GetCursorPos(out var point))
+        {
+            return;
+        }
+
+        _trayIcon.ShowContextMenu(new System.Drawing.Point(point.X, point.Y));
     }
 
     private void OnFrameNavigated(object sender, Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
